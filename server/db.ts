@@ -1,5 +1,7 @@
 import 'dotenv/config';
 import { Pool } from 'pg';
+import { runPrdMigrations } from './db/migrations/prdSchema';
+import { seedSportsCatalogue } from './db/seeds/sportsCatalogue';
 
 const connectionString = process.env.DATABASE_URL;
 
@@ -20,7 +22,19 @@ pool.on('error', (err) => {
   console.error('PostgreSQL pool background error:', err.message);
 });
 
-export async function initDatabase(): Promise<void> {
+let initPromise: Promise<void> | null = null;
+
+export function initDatabase(): Promise<void> {
+  if (!initPromise) {
+    initPromise = runInitDatabase().catch((err) => {
+      initPromise = null;
+      throw err;
+    });
+  }
+  return initPromise;
+}
+
+async function runInitDatabase(): Promise<void> {
   await pool.query(`
     CREATE TABLE IF NOT EXISTS users (
       id SERIAL PRIMARY KEY,
@@ -111,4 +125,7 @@ export async function initDatabase(): Promise<void> {
       created_at TIMESTAMPTZ NOT NULL DEFAULT NOW()
     );
   `);
+
+  await runPrdMigrations(pool);
+  await seedSportsCatalogue(pool);
 }

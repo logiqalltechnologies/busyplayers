@@ -19,6 +19,7 @@ import { RegisterPage } from './pages/RegisterPage';
 import { OnboardingPage } from './pages/OnboardingPage';
 import { DeskPage } from './pages/DeskPage';
 import { PublicProfilePage } from './pages/PublicProfilePage';
+import { PlatformHubPage } from './pages/PlatformHubPage';
 import { AuthProvider } from './context/AuthContext';
 import { ToastProvider } from './context/ToastContext';
 import { RouteProgress } from './components/motion/RouteProgress';
@@ -55,6 +56,15 @@ export const App: React.FC = () => {
                 <Route path="/register" element={<RegisterPage />} />
                 <Route path="/onboarding" element={<OnboardingPage />} />
                 <Route path="/desk" element={<DeskPage />} />
+                <Route path="/platform" element={<PlatformHubPage defaultTab="connect" />} />
+                <Route path="/connect" element={<PlatformHubPage defaultTab="connect" />} />
+                <Route path="/academy" element={<PlatformHubPage defaultTab="academy" />} />
+                <Route path="/training" element={<PlatformHubPage defaultTab="training" />} />
+                <Route path="/events" element={<PlatformHubPage defaultTab="events" />} />
+                <Route path="/collect" element={<PlatformHubPage defaultTab="collect" />} />
+                <Route path="/fantasy" element={<PlatformHubPage defaultTab="fantasy" />} />
+                <Route path="/trust" element={<PlatformHubPage defaultTab="trust" />} />
+                <Route path="/admin" element={<PlatformHubPage defaultTab="admin" />} />
                 <Route path="/people" element={<AthletesPage />} />
                 <Route path="/u/:username" element={<PublicProfilePage />} />
                 <Route path="/signin" element={<SignInPage />} />

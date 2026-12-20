@@ -11,6 +11,16 @@ import cors from 'cors';
 import { initDatabase, pool } from './db';
 import { COOKIE_NAME, IS_PRODUCTION, JWT_SECRET, VALID_ROLES } from './config';
 import { authRouter } from './routes/auth';
+import { sportsRouter } from './modules/sports/sportsRoutes';
+import { trustRouter } from './modules/trust/trustRoutes';
+import { connectRouter } from './modules/connect/connectRoutes';
+import { academyRouter } from './modules/academy/academyRoutes';
+import { developmentRouter } from './modules/development/developmentRoutes';
+import { eventsRouter } from './modules/events/eventsRoutes';
+import { intelligenceRouter } from './modules/intelligence/intelligenceRoutes';
+import { collectiblesRouter } from './modules/collectibles/collectiblesRoutes';
+import { fantasyRouter } from './modules/fantasy/fantasyRoutes';
+import { adminRouter } from './modules/admin/adminRoutes';
 import {
   generateUniqueUsername,
   getPublicProfile,
@@ -57,6 +67,16 @@ app.use(express.json({ limit: '1mb' }));
 app.use(cookieParser());
 
 app.use('/api/auth', authRouter);
+app.use('/api/v1/sports', sportsRouter);
+app.use('/api/v1/trust', trustRouter);
+app.use('/api/v1/connect', connectRouter);
+app.use('/api/v1/academy', academyRouter);
+app.use('/api/v1/development', developmentRouter);
+app.use('/api/v1/events', eventsRouter);
+app.use('/api/v1/intelligence', intelligenceRouter);
+app.use('/api/v1/collectibles', collectiblesRouter);
+app.use('/api/v1/fantasy', fantasyRouter);
+app.use('/api/v1/admin', adminRouter);
 app.get('/api/profiles', getRegisteredProfiles);
 app.get('/api/profiles/:username', getPublicProfile);
 

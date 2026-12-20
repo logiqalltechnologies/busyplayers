@@ -101,6 +101,13 @@ export const Navbar: React.FC = () => {
                 </div>
               )}
             </div>
+
+            <Link
+              to="/platform"
+              className="py-4 px-4 text-[14px] font-medium text-[#1f2937] hover:text-[#0369A1] transition-colors"
+            >
+              Platform
+            </Link>
           </div>
 
           {/* Right: Auth CTAs or Logged-in User + Mobile Menu Button */}
